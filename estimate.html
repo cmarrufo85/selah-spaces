@@ -397,36 +397,75 @@
 (function () {
   'use strict';
 
-  /* PRICING-BEGIN — pure pricing math (no DOM). Verified against spec test cases. */
+  /* PRICING-BEGIN — pure pricing math (no DOM).
+     Cost-based pricing. These numbers MUST match the "Rates" sheet in
+     "Selah Spaces — Pricing Model & Quote Calculator". Change them there first,
+     then here. Price = direct cost / (1 - card fee - margin), rounded up to $5.
+     Floor = same at the walk-away margin. A shown price is never below floor. */
   function round5(n) { return Math.round(n / 5) * 5; }
+  function ceil5(n) { return Math.ceil(n / 5) * 5; }
 
-  var HOME_SERVICES = {
-    weekly:   { production: 750, B: 0.35, rate: 68, recurring: true,  monthlyFactor: 4.33 },
-    biweekly: { production: 650, B: 0.40, rate: 68, recurring: true,  monthlyFactor: 2.17 },
-    monthly:  { production: 500, B: 0.50, rate: 68, recurring: true,  monthlyFactor: 1 },
-    first:    { production: 315, B: 0.70, rate: 55, recurring: false, first: true },
-    standard: { production: 400, B: 0.60, rate: 85, recurring: false },
-    deep:     { production: 275, B: 0.80, rate: 85, recurring: false },
-    move:     { production: 260, B: 0.90, rate: 85, recurring: false }
+  var COST = {
+    wage: 17.00,          // blended cleaner wage, $/hr
+    burden: 0.12,         // payroll taxes + workers' comp
+    supplies: 2.00,       // $ per labor hour
+    card: 0.03,           // card processing fee
+    driveMin: 20,         // paid drive minutes per cleaner per job
+    crew: 2,              // cleaners per job
+    minVisit: 120         // minimum charge for any visit
   };
-  var CONDITION_MULT = { well: 0.90, typical: 1.00, lived: 1.20, serious: 1.45 };
+  var MARGIN = {
+    target: 0.50,         // recurring visits and member First Clean
+    oneTime: 0.55,        // one-time standard, deep, move-out (no plan)
+    floor: 0.35           // walk-away margin: never quote below this
+  };
+  var PACE = {
+    sqftPerLaborHour: 500,
+    extraBathMin: 25,     // each full bath over 2
+    halfBathShare: 0.4,   // a half bath = 40% of a full bath
+    petMin: 20,
+    kidsPct: 0.10
+  };
+  var CONDITION_MULT = { well: 0.90, typical: 1.00, lived: 1.20, serious: 1.40 };
+
+  // time = labor-hour multiplier vs. a biweekly visit
+  var HOME_SERVICES = {
+    weekly:   { time: 0.90, recurring: true,  monthlyFactor: 4.33 },
+    biweekly: { time: 1.00, recurring: true,  monthlyFactor: 2.17 },
+    monthly:  { time: 1.20, recurring: true,  monthlyFactor: 1 },
+    first:    { time: 2.25, recurring: false, first: true },
+    standard: { time: 1.50, recurring: false },
+    deep:     { time: 2.25, recurring: false },
+    move:     { time: 2.50, recurring: false }
+  };
+
+  function loadedWage() { return COST.wage * (1 + COST.burden); }
 
   function homeHours(serviceKey, inp) {
     var s = HOME_SERVICES[serviceKey];
-    var h = inp.sqft / s.production
-      + Math.max(0, inp.fullBaths - 2) * s.B
-      + inp.halfBaths * s.B * 0.4
-      + Math.max(-1, inp.bedrooms - 3) * s.B * 0.5;
-    h = h * (1 + (inp.pets ? 0.10 : 0) + (inp.kids ? 0.10 : 0));
+    var h = inp.sqft / PACE.sqftPerLaborHour
+      + Math.max(0, inp.fullBaths - 2) * PACE.extraBathMin / 60
+      + inp.halfBaths * PACE.halfBathShare * PACE.extraBathMin / 60
+      + (inp.pets ? PACE.petMin / 60 : 0);
+    h = h * (1 + (inp.kids ? PACE.kidsPct : 0)) * s.time;
     if (!s.recurring) h = h * CONDITION_MULT[inp.condition];
-    return Math.max(h, 2.5);
+    return h; // labor hours
+  }
+  function homeDirectCost(serviceKey, inp) {
+    return homeHours(serviceKey, inp) * (loadedWage() + COST.supplies)
+      + COST.driveMin / 60 * COST.crew * loadedWage();
+  }
+  function priceAt(direct, margin) {
+    return Math.max(COST.minVisit, ceil5(direct / (1 - COST.card - margin)));
   }
   function homePrice(serviceKey, inp) {
     var s = HOME_SERVICES[serviceKey];
-    var p = round5(homeHours(serviceKey, inp) * s.rate);
-    if (s.recurring) p = Math.max(p, 160);
-    else if (!s.first) p = Math.max(p, 250);
-    return p;
+    var margin = (s.recurring || s.first) ? MARGIN.target : MARGIN.oneTime;
+    var direct = homeDirectCost(serviceKey, inp);
+    return Math.max(priceAt(direct, margin), priceAt(direct, MARGIN.floor));
+  }
+  function homeFloor(serviceKey, inp) {
+    return priceAt(homeDirectCost(serviceKey, inp), MARGIN.floor);
   }
 
   var BIZ_PRODUCTION = { office: 3500, medical: 2500, retail: 4000, shop: 3000, church: 4500 };
@@ -509,7 +548,8 @@
     var first = homePrice('first', inp);
     var deep = homePrice('deep', inp);
     var monthly = svc.recurring ? round5(price * svc.monthlyFactor) : null;
-    lastQuote.home = { inp: inp, service: key, price: price, first: first, deep: deep, monthly: monthly };
+    lastQuote.home = { inp: inp, service: key, price: price, first: first, deep: deep, monthly: monthly,
+      floor: homeFloor(key, inp), firstFloor: homeFloor('first', inp) };
 
     document.getElementById('h-price').textContent = money(price);
     document.getElementById('h-unit').textContent = svc.recurring ? t('perVisit') : t('oneTime');
@@ -559,6 +599,8 @@
       out += hidden('q_quoted_price', 'Quoted price', money(q.price));
       out += hidden('q_first_clean', 'First Clean price', money(q.first));
       if (q.monthly !== null) out += hidden('q_monthly', 'Estimated monthly', money(q.monthly));
+      out += hidden('q_floor_price', 'Floor price (internal, walk-away)', money(q.floor));
+      out += hidden('q_first_floor', 'First Clean floor (internal)', money(q.firstFloor));
     } else if (state.tab === 'business' && lastQuote.biz) {
       var b = lastQuote.biz, j = b.inp;
       out += hidden('q_facility_type', 'Facility type', LABELS.facility[j.type]);
