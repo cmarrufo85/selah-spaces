@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Estimate Calculator — Selah Spaces, Lubbock TX</title>
+<meta name="description" content="Get your free cleaning estimate in 30 seconds. Homes and businesses in Lubbock, TX. Selah Spaces — insured, bonded, bilingual. No contracts.">
+<link rel="canonical" href="https://selahspaces.io/estimate.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Estimate — Selah Spaces">
+<meta property="og:description" content="Your cleaning estimate in 30 seconds. Homes and businesses, Lubbock, TX.">
+<meta property="og:url" content="https://selahspaces.io/estimate.html">
+<meta property="og:image" content="https://selahspaces.io/og-image.jpg">
+<meta property="og:site_name" content="Selah Spaces">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --gold:#C9A96E;
+    --gold-dark:#A98850;
+    --ink:#121110;
+    --ivory:#FBF8F2;
+    --ivory-2:#F4EEE2;
+    --line:rgba(18,17,16,.12);
+    --muted:rgba(18,17,16,.62);
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(18,17,16,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.price-num{font-family:'Cormorant Garamond',serif;font-weight:500}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}
+
+  /* ── Top bar ─────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 20px;
+    background:rgba(251,248,242,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .wordmark{font-family:'Cormorant Garamond',serif;font-size:26px;text-decoration:none;letter-spacing:.01em}
+  .wordmark span{color:var(--gold-dark)}
+  .topbar-actions{display:flex;align-items:center;gap:14px}
+  .topbar-phone{font-size:14px;text-decoration:none;font-weight:500;white-space:nowrap}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang-btn{border:0;background:transparent;padding:6px 12px;font:inherit;font-size:12px;letter-spacing:.08em;cursor:pointer;color:var(--muted)}
+  .lang-btn.active{background:var(--ink);color:var(--ivory)}
+  @media (max-width:520px){ .topbar-phone{display:none} }
+
+  /* ── Hero ────────────────────────────── */
+  .hero{text-align:center;padding:52px 0 8px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,7.5vw,58px);line-height:1.08}
+  .hero h1 em{font-style:italic;color:var(--gold-dark)}
+  .hero .sub{max-width:520px;margin:16px auto 0;color:var(--muted);font-size:16px;font-weight:300}
+
+  /* ── Tabs ────────────────────────────── */
+  .tabs{display:flex;gap:8px;justify-content:center;margin:34px 0 26px}
+  .tab-btn{
+    font:inherit;font-size:15px;font-weight:500;cursor:pointer;
+    padding:12px 34px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    transition:all .2s ease;
+  }
+  .tab-btn.active{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+
+  /* ── Cards & fields ──────────────────── */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px;margin-bottom:22px}
+  .field{margin-bottom:22px}
+  .field:last-child{margin-bottom:0}
+  .field label,.field .flabel{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
+  .num-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+  input[type="number"],input[type="text"],input[type="tel"],input[type="email"],select{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--ivory);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;outline:none;transition:border-color .2s ease;
+  }
+  input:focus,select:focus{border-color:var(--gold)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{
+    font:inherit;font-size:14px;cursor:pointer;position:relative;
+    padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line);background:var(--ivory);color:var(--ink);
+    transition:all .18s ease;
+  }
+  .pill:hover{border-color:var(--gold)}
+  .pill.active{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  .pill .badge{
+    position:absolute;top:-9px;right:-6px;
+    background:var(--gold);color:var(--ink);
+    font-size:10px;font-weight:600;letter-spacing:.04em;
+    padding:2px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .check{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+    font-size:14px;padding:10px 16px;border-radius:999px;
+    border:1px solid var(--line);background:var(--ivory);transition:all .18s ease;
+  }
+  .check input{accent-color:var(--gold-dark);width:16px;height:16px;cursor:pointer}
+  .check.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+
+  /* ── Estimate display ────────────────── */
+  .estimate{text-align:center;background:linear-gradient(180deg,#171512,var(--ink));color:var(--ivory);border-radius:var(--radius);padding:36px 24px 30px;box-shadow:var(--shadow);margin-bottom:22px}
+  .estimate .est-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .price-num{font-size:clamp(64px,14vw,92px);line-height:1;color:#fff}
+  .price-unit{font-size:15px;color:rgba(251,248,242,.75);margin-top:4px}
+  .price-line{font-family:'Cormorant Garamond',serif;font-size:23px;margin-top:14px;color:var(--ivory)}
+  .price-line.month{font-size:19px;color:rgba(251,248,242,.8);margin-top:2px}
+  .compare{
+    margin:22px auto 0;max-width:520px;
+    border-top:1px solid rgba(251,248,242,.16);padding-top:16px;
+    font-size:14px;color:rgba(251,248,242,.85);
+  }
+  .compare strong{color:var(--gold);font-weight:600}
+  .perks{list-style:none;margin:22px auto 0;max-width:440px;text-align:left}
+  .perks li{padding:7px 0 7px 28px;position:relative;font-size:14.5px;color:rgba(251,248,242,.92);border-bottom:1px solid rgba(251,248,242,.08)}
+  .perks li:last-child{border-bottom:0}
+  .perks li::before{content:"—";position:absolute;left:4px;color:var(--gold)}
+  .billing{margin-top:20px;font-size:13px;color:rgba(251,248,242,.62);max-width:480px;margin-left:auto;margin-right:auto}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+  .btn{
+    font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;
+    padding:14px 28px;border-radius:999px;border:1px solid transparent;
+    display:inline-block;transition:all .2s ease;text-align:center;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-dark);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ivory);border-color:rgba(251,248,242,.4)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .disclaimer{
+    font-size:13px;line-height:1.65;color:var(--muted);
+    background:var(--ivory-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:22px;
+  }
+
+  /* ── Lead form ───────────────────────── */
+  #book-form-wrap{display:none}
+  #book-form-wrap.open{display:block}
+  .form-card h2{font-size:30px;margin-bottom:6px}
+  .form-card .note{color:var(--muted);font-size:14px;margin-bottom:20px;font-weight:300}
+  .lp-form{display:grid;gap:12px}
+  .lp-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:520px){ .lp-form .row{grid-template-columns:1fr} }
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5;cursor:pointer;text-transform:none;letter-spacing:0}
+  .consent input{margin-top:2px;accent-color:var(--gold-dark);width:16px;height:16px;flex:none}
+  .lp-form button[type="submit"]{
+    font:inherit;font-size:16px;font-weight:500;cursor:pointer;
+    background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:15px 28px;margin-top:4px;
+    transition:background .2s ease;
+  }
+  .lp-form button[type="submit"]:hover{background:var(--gold-dark);color:#fff}
+  .lp-disclaimer{font-size:12px;color:var(--muted);text-align:center}
+  .form-error{display:none;background:#FDF0EC;border:1px solid #E5B4A6;color:#7A2E1D;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:14px}
+  .form-success{display:none;text-align:center;padding:18px 0 6px}
+  .form-success p{font-family:'Cormorant Garamond',serif;font-size:30px;margin-bottom:6px}
+  .form-success span{color:var(--muted);font-size:14.5px}
+
+  footer{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.9;padding-top:10px}
+  footer a{text-decoration:none;font-weight:500;color:var(--ink)}
+  .caesura{color:var(--gold);font-size:18px;margin-bottom:8px}
+  .hidden-panel{display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="/">Selah <span>Spaces</span></a>
+  <div class="topbar-actions">
+    <a class="topbar-phone" href="tel:+18066300278">(806) 630-0278</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow" data-en="Free · No Commitment · Lubbock, TX" data-es="Gratis · Sin Compromiso · Lubbock, TX">Free · No Commitment · Lubbock, TX</p>
+    <h1 data-en="Get your free estimate in <em>30 seconds</em>" data-es="Obtén tu estimado gratis en <em>30 segundos</em>">Get your free estimate in <em>30 seconds</em></h1>
+    <p class="sub" data-en="Tell us about your home or your business. Your price appears as you type — no waiting, no phone tag." data-es="Cuéntanos de tu hogar o tu negocio. Tu precio aparece mientras escribes — sin esperas, sin llamadas perdidas.">Tell us about your home or your business. Your price appears as you type — no waiting, no phone tag.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tab-home" role="tab" aria-selected="true" data-en="Home" data-es="Hogar">Home</button>
+    <button class="tab-btn" id="tab-business" role="tab" aria-selected="false" data-en="Business" data-es="Negocio">Business</button>
+  </div>
+
+  <!-- ══════════ HOME PANEL ══════════ -->
+  <div id="panel-home">
+    <div class="card">
+      <div class="field">
+        <label for="h-sqft" data-en="Square feet" data-es="Pies cuadrados">Square feet</label>
+        <input type="number" id="h-sqft" value="2200" min="300" max="30000" step="50" inputmode="numeric">
+      </div>
+      <div class="field num-row">
+        <div>
+          <label for="h-bed" data-en="Bedrooms" data-es="Recámaras">Bedrooms</label>
+          <input type="number" id="h-bed" value="3" min="0" max="15" inputmode="numeric">
+        </div>
+        <div>
+          <label for="h-fullbath" data-en="Full baths" data-es="Baños completos">Full baths</label>
+          <input type="number" id="h-fullbath" value="2" min="0" max="12" inputmode="numeric">
+        </div>
+        <div>
+          <label for="h-halfbath" data-en="Half baths" data-es="Medios baños">Half baths</label>
+          <input type="number" id="h-halfbath" value="0" min="0" max="8" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" data-en="At home" data-es="En casa">At home</span>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="h-pets"> <span data-en="Pets at home" data-es="Mascotas en casa">Pets at home</span></label>
+          <label class="check"><input type="checkbox" id="h-kids"> <span data-en="Kids at home" data-es="Niños en casa">Kids at home</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" data-en="Current condition" data-es="Condición actual">Current condition</span>
+        <div class="pills" id="h-condition">
+          <button type="button" class="pill" data-value="well" data-en="Well kept" data-es="Bien cuidado">Well kept</button>
+          <button type="button" class="pill active" data-value="typical" data-en="Typical" data-es="Normal">Typical</button>
+          <button type="button" class="pill" data-value="lived" data-en="Lived-in" data-es="Con uso">Lived-in</button>
+          <button type="button" class="pill" data-value="serious" data-en="Needs serious attention" data-es="Necesita atención seria">Needs serious attention</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" data-en="Service" data-es="Servicio">Service</span>
+        <div class="pills" id="h-service">
+          <button type="button" class="pill" data-value="weekly" data-en="Weekly" data-es="Semanal">Weekly</button>
+          <button type="button" class="pill active" data-value="biweekly"><span data-en="Biweekly" data-es="Cada dos semanas">Biweekly</span><span class="badge" data-en="Most popular" data-es="Más popular">Most popular</span></button>
+          <button type="button" class="pill" data-value="monthly" data-en="Monthly" data-es="Mensual">Monthly</button>
+          <button type="button" class="pill" data-value="standard" data-en="One-time standard" data-es="Única — estándar">One-time standard</button>
+          <button type="button" class="pill" data-value="deep" data-en="One-time deep clean" data-es="Única — profunda">One-time deep clean</button>
+          <button type="button" class="pill" data-value="move" data-en="Move-in/move-out" data-es="Mudanza / entrega">Move-in/move-out</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="estimate" id="home-estimate">
+      <p class="est-label" data-en="Your estimate" data-es="Tu estimado">Your estimate</p>
+      <div class="price-num" id="h-price">$230</div>
+      <p class="price-unit" id="h-unit">per visit</p>
+      <p class="price-line" id="h-first-line">First Clean: $385</p>
+      <p class="price-line month" id="h-month-line">about $500/month</p>
+      <div class="compare" id="h-compare"></div>
+      <ul class="perks" id="h-perks">
+        <li data-en="Same trusted crew every visit" data-es="El mismo equipo de confianza en cada visita">Same trusted crew every visit</li>
+        <li data-en="One rotating detail task included each visit (baseboards, fridge, oven, blinds)" data-es="Una tarea de detalle rotativa incluida en cada visita (zócalos, refrigerador, horno, persianas)">One rotating detail task included each visit (baseboards, fridge, oven, blinds)</li>
+        <li data-en="24-hour re-clean guarantee" data-es="Garantía de re-limpieza en 24 horas">24-hour re-clean guarantee</li>
+        <li data-en="Rate locked for 12 months" data-es="Tarifa fija por 12 meses">Rate locked for 12 months</li>
+        <li data-en="Priority holiday scheduling" data-es="Prioridad en fechas festivas">Priority holiday scheduling</li>
+      </ul>
+      <p class="billing" data-en="No contracts to sign. We keep a card on file and charge it the day of each cleaning, after your clean is complete." data-es="Sin contratos. Guardamos una tarjeta y se cobra el día de cada limpieza, una vez terminada.">No contracts to sign. We keep a card on file and charge it the day of each cleaning, after your clean is complete.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-gold" id="h-book" data-en="Book this clean" data-es="Reservar esta limpieza">Book this clean</button>
+        <a class="btn btn-ghost" href="sms:+18066300278" data-en="Questions? Text us" data-es="¿Preguntas? Escríbenos">Questions? Text us</a>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-en="This is an estimate based on the details you provided. Your final price is confirmed when our team arrives. If your home or facility is in heavier condition than described, such as built-up grease, heavy soap scum, excess pet hair, clutter, or areas not listed, we'll walk you through the difference before we begin and adjust your price. Nothing is charged without your approval. Add-ons like inside the oven, inside the fridge, interior windows, and laundry are priced separately." data-es="Este es un estimado basado en la información que nos proporcionó. El precio final se confirma cuando nuestro equipo llega. Si su hogar o negocio está en condiciones más pesadas de lo descrito, como grasa acumulada, sarro fuerte, exceso de pelo de mascotas, desorden o áreas no mencionadas, le explicaremos la diferencia antes de comenzar y ajustaremos el precio. No se cobra nada sin su aprobación. Servicios adicionales como dentro del horno, dentro del refrigerador, ventanas interiores y lavandería se cotizan por separado.">This is an estimate based on the details you provided. Your final price is confirmed when our team arrives. If your home or facility is in heavier condition than described, such as built-up grease, heavy soap scum, excess pet hair, clutter, or areas not listed, we'll walk you through the difference before we begin and adjust your price. Nothing is charged without your approval. Add-ons like inside the oven, inside the fridge, interior windows, and laundry are priced separately.</p>
+  </div>
+
+  <!-- ══════════ BUSINESS PANEL ══════════ -->
+  <div id="panel-business" class="hidden-panel">
+    <div class="card">
+      <div class="field">
+        <span class="flabel" data-en="Facility type" data-es="Tipo de negocio">Facility type</span>
+        <div class="pills" id="b-type">
+          <button type="button" class="pill active" data-value="office" data-en="Office" data-es="Oficina">Office</button>
+          <button type="button" class="pill" data-value="medical" data-en="Medical/dental" data-es="Médico/dental">Medical/dental</button>
+          <button type="button" class="pill" data-value="retail" data-en="Retail" data-es="Comercio">Retail</button>
+          <button type="button" class="pill" data-value="shop" data-en="Shop/industrial" data-es="Taller/industrial">Shop/industrial</button>
+          <button type="button" class="pill" data-value="church" data-en="Church/school" data-es="Iglesia/escuela">Church/school</button>
+        </div>
+      </div>
+      <div class="field num-row">
+        <div>
+          <label for="b-sqft" data-en="Cleanable square feet" data-es="Pies cuadrados a limpiar">Cleanable square feet</label>
+          <input type="number" id="b-sqft" value="4000" min="300" max="200000" step="100" inputmode="numeric">
+        </div>
+        <div>
+          <label for="b-restrooms" data-en="Restrooms" data-es="Baños">Restrooms</label>
+          <input type="number" id="b-restrooms" value="2" min="0" max="40" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" data-en="Visits per week" data-es="Visitas por semana">Visits per week</span>
+        <div class="pills" id="b-visits">
+          <button type="button" class="pill" data-value="1">1×</button>
+          <button type="button" class="pill" data-value="2">2×</button>
+          <button type="button" class="pill active" data-value="3">3×</button>
+          <button type="button" class="pill" data-value="5">5×</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" data-en="Your space" data-es="Tu espacio">Your space</span>
+        <div class="checks">
+          <label class="check on"><input type="checkbox" id="b-breakroom" checked> <span data-en="Breakroom/kitchen" data-es="Comedor/cocina">Breakroom/kitchen</span></label>
+          <label class="check"><input type="checkbox" id="b-traffic"> <span data-en="High traffic" data-es="Alto tráfico">High traffic</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="estimate" id="biz-estimate">
+      <p class="est-label" data-en="Your estimate" data-es="Tu estimado">Your estimate</p>
+      <div class="price-num" id="b-price">$90</div>
+      <p class="price-unit" id="b-unit">per visit</p>
+      <p class="price-line month" id="b-month-line">about $1,170/month</p>
+      <p class="price-line" id="b-initial-line">One-time initial deep clean: $345</p>
+      <p class="billing" data-en="No contracts to sign. We keep a card on file and charge it the day of each cleaning, after your clean is complete." data-es="Sin contratos. Guardamos una tarjeta y se cobra el día de cada limpieza, una vez terminada.">No contracts to sign. We keep a card on file and charge it the day of each cleaning, after your clean is complete.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-gold" id="b-book" data-en="Schedule a free walkthrough" data-es="Agendar una visita gratuita">Schedule a free walkthrough</button>
+        <a class="btn btn-ghost" href="sms:+18066300278" data-en="Questions? Text us" data-es="¿Preguntas? Escríbenos">Questions? Text us</a>
+      </div>
+    </div>
+
+    <p class="disclaimer" data-en="This is an estimate based on the details you provided. Your final price is confirmed when our team arrives. If your home or facility is in heavier condition than described, such as built-up grease, heavy soap scum, excess pet hair, clutter, or areas not listed, we'll walk you through the difference before we begin and adjust your price. Nothing is charged without your approval. Add-ons like inside the oven, inside the fridge, interior windows, and laundry are priced separately." data-es="Este es un estimado basado en la información que nos proporcionó. El precio final se confirma cuando nuestro equipo llega. Si su hogar o negocio está en condiciones más pesadas de lo descrito, como grasa acumulada, sarro fuerte, exceso de pelo de mascotas, desorden o áreas no mencionadas, le explicaremos la diferencia antes de comenzar y ajustaremos el precio. No se cobra nada sin su aprobación. Servicios adicionales como dentro del horno, dentro del refrigerador, ventanas interiores y lavandería se cotizan por separado.">This is an estimate based on the details you provided. Your final price is confirmed when our team arrives. If your home or facility is in heavier condition than described, such as built-up grease, heavy soap scum, excess pet hair, clutter, or areas not listed, we'll walk you through the difference before we begin and adjust your price. Nothing is charged without your approval. Add-ons like inside the oven, inside the fridge, interior windows, and laundry are priced separately.</p>
+  </div>
+
+  <!-- ══════════ LEAD FORM ══════════ -->
+  <div id="book-form-wrap">
+    <div class="card form-card">
+      <h2 data-en="Book your clean" data-es="Reserva tu limpieza">Book your clean</h2>
+      <p class="note" data-en="Your estimate travels with this form — we'll confirm the details and your time shortly." data-es="Tu estimado viaja con este formulario — confirmaremos los detalles y tu horario muy pronto.">Your estimate travels with this form — we'll confirm the details and your time shortly.</p>
+
+      <form class="lp-form" id="lp-form" data-source="estimate_calculator" data-service="estimate_home">
+        <div class="row">
+          <input type="text" name="name" required placeholder="Your name" data-placeholder-en="Your name" data-placeholder-es="Tu nombre" aria-label="Your name">
+          <input type="tel" name="phone" required placeholder="Phone number" data-placeholder-en="Phone number" data-placeholder-es="Número de teléfono" aria-label="Phone number">
+        </div>
+        <div class="row">
+          <input type="email" name="email" placeholder="Email (optional)" data-placeholder-en="Email (optional)" data-placeholder-es="Correo (opcional)" aria-label="Email (optional)">
+          <input type="text" name="company" placeholder="Company / business name (optional)" data-placeholder-en="Company / business name (optional)" data-placeholder-es="Empresa / negocio (opcional)" aria-label="Company or business name (optional)">
+        </div>
+        <input type="text" name="q_address" data-label="Address" placeholder="Service address" data-placeholder-en="Service address" data-placeholder-es="Dirección del servicio" aria-label="Service address">
+        <select name="q_preferred_day" data-label="Preferred day" aria-label="Preferred day">
+          <option value="" data-en="Preferred day — no preference" data-es="Día preferido — sin preferencia">Preferred day — no preference</option>
+          <option value="Monday" data-en="Monday" data-es="Lunes">Monday</option>
+          <option value="Tuesday" data-en="Tuesday" data-es="Martes">Tuesday</option>
+          <option value="Wednesday" data-en="Wednesday" data-es="Miércoles">Wednesday</option>
+          <option value="Thursday" data-en="Thursday" data-es="Jueves">Thursday</option>
+          <option value="Friday" data-en="Friday" data-es="Viernes">Friday</option>
+          <option value="Saturday" data-en="Saturday" data-es="Sábado">Saturday</option>
+        </select>
+        <span id="calc-fields"></span>
+        <label class="consent">
+          <input type="checkbox" name="sms_consent" value="true">
+          <span data-en="Text me about my cleaning. Msg &amp; data rates may apply. Reply STOP to opt out. <a href=&quot;/privacy.html&quot;>Privacy Policy</a>." data-es="Envíenme mensajes de texto sobre mi limpieza. Pueden aplicar tarifas. Responde STOP para cancelar. <a href=&quot;/privacy.html&quot;>Política de Privacidad</a>.">Text me about my cleaning. Msg &amp; data rates may apply. Reply STOP to opt out. <a href="/privacy.html">Privacy Policy</a>.</span>
+        </label>
+        <button type="submit" data-en="Send — Book My Clean" data-es="Enviar — Reservar Mi Limpieza">Send — Book My Clean</button>
+        <p class="lp-disclaimer" data-en="Your information is never shared. Consent to texts isn't required to book." data-es="Tu información nunca se comparte. El consentimiento para mensajes no es obligatorio.">Your information is never shared. Consent to texts isn't required to book.</p>
+      </form>
+
+      <div class="form-error" id="lp-error" data-en="We couldn't send that through. Please call <a href=&quot;tel:8066300278&quot;>(806) 630-0278</a> — we'll take care of you right away." data-es="No pudimos enviar eso. Por favor llama al <a href=&quot;tel:8066300278&quot;>(806) 630-0278</a> — te atenderemos de inmediato.">We couldn't send that through. Please call <a href="tel:8066300278">(806) 630-0278</a> — we'll take care of you right away.</div>
+
+      <div class="form-success" id="lp-success">
+        <p data-en="Thank you — you're booked in." data-es="¡Gracias — ya estás registrado/a!">Thank you — you're booked in.</p>
+        <span data-en="We'll confirm shortly with your exact time. Questions in the meantime? Text us anytime at (806) 630-0278." data-es="Confirmaremos muy pronto con tu horario exacto. ¿Preguntas mientras tanto? Escríbenos cuando quieras al (806) 630-0278.">We'll confirm shortly with your exact time. Questions in the meantime? Text us anytime at (806) 630-0278.</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="caesura">‖</div>
+    © 2026 Selah Spaces LLC · Lubbock, Texas<br>
+    <a href="tel:+18066300278">(806) 630-0278</a> · <a href="mailto:hello@selahspaces.io">hello@selahspaces.io</a> · <a href="/">selahspaces.io</a><br>
+    <span data-en="Mon–Sat 8:00–6:00 · Serving Lubbock, Wolfforth, Shallowater, Slaton, Idalou &amp; Ransom Canyon" data-es="Lun–Sáb 8:00–6:00 · Servimos Lubbock, Wolfforth, Shallowater, Slaton, Idalou y Ransom Canyon">Mon–Sat 8:00–6:00 · Serving Lubbock, Wolfforth, Shallowater, Slaton, Idalou &amp; Ransom Canyon</span>
+  </footer>
+
+</div>
+
+<!-- Site lead system + EN/ES toggle -->
+<script src="/assets/selah.js?v=1"></script>
+<script src="/assets/landing.js?v=1"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* PRICING-BEGIN — pure pricing math (no DOM). Verified against spec test cases. */
+  function round5(n) { return Math.round(n / 5) * 5; }
+
+  var HOME_SERVICES = {
+    weekly:   { production: 750, B: 0.35, rate: 68, recurring: true,  monthlyFactor: 4.33 },
+    biweekly: { production: 650, B: 0.40, rate: 68, recurring: true,  monthlyFactor: 2.17 },
+    monthly:  { production: 500, B: 0.50, rate: 68, recurring: true,  monthlyFactor: 1 },
+    first:    { production: 315, B: 0.70, rate: 55, recurring: false, first: true },
+    standard: { production: 400, B: 0.60, rate: 85, recurring: false },
+    deep:     { production: 275, B: 0.80, rate: 85, recurring: false },
+    move:     { production: 260, B: 0.90, rate: 85, recurring: false }
+  };
+  var CONDITION_MULT = { well: 0.90, typical: 1.00, lived: 1.20, serious: 1.45 };
+
+  function homeHours(serviceKey, inp) {
+    var s = HOME_SERVICES[serviceKey];
+    var h = inp.sqft / s.production
+      + Math.max(0, inp.fullBaths - 2) * s.B
+      + inp.halfBaths * s.B * 0.4
+      + Math.max(-1, inp.bedrooms - 3) * s.B * 0.5;
+    h = h * (1 + (inp.pets ? 0.10 : 0) + (inp.kids ? 0.10 : 0));
+    if (!s.recurring) h = h * CONDITION_MULT[inp.condition];
+    return Math.max(h, 2.5);
+  }
+  function homePrice(serviceKey, inp) {
+    var s = HOME_SERVICES[serviceKey];
+    var p = round5(homeHours(serviceKey, inp) * s.rate);
+    if (s.recurring) p = Math.max(p, 160);
+    else if (!s.first) p = Math.max(p, 250);
+    return p;
+  }
+
+  var BIZ_PRODUCTION = { office: 3500, medical: 2500, retail: 4000, shop: 3000, church: 4500 };
+  var BIZ_FREQ = { '1': 1.15, '2': 1.00, '3': 0.95, '5': 0.90 };
+  function bizHours(inp) {
+    return (inp.sqft / BIZ_PRODUCTION[inp.type] + inp.restrooms * 0.2 + (inp.breakroom ? 0.15 : 0))
+      * BIZ_FREQ[String(inp.visits)] * (inp.highTraffic ? 1.15 : 1) + 0.15;
+  }
+  function bizQuote(inp) {
+    var h = bizHours(inp);
+    var visit = round5(Math.max(h * 50, 85));
+    return { visit: visit, monthly: round5(visit * inp.visits * 4.33), initial: round5(h * 3 * 65) };
+  }
+  /* PRICING-END */
+
+  /* ── UI strings for dynamically rendered labels ── */
+  var STR = {
+    en: {
+      perVisit: 'per visit', oneTime: 'one-time',
+      firstClean: 'First Clean', aboutMonth: 'about {m}/month',
+      cmpDeep: 'One-time deep clean: {p}',
+      cmpFirst: 'As a member, your First Clean is only {p}.',
+      initial: 'One-time initial deep clean: {p}'
+    },
+    es: {
+      perVisit: 'por visita', oneTime: 'pago único',
+      firstClean: 'Primera Limpieza', aboutMonth: 'aprox. {m}/mes',
+      cmpDeep: 'Limpieza profunda única: {p}',
+      cmpFirst: 'Como miembro, tu Primera Limpieza cuesta solo {p}.',
+      initial: 'Limpieza profunda inicial única: {p}'
+    }
+  };
+  var LABELS = {
+    condition: { well: 'Well kept', typical: 'Typical', lived: 'Lived-in', serious: 'Needs serious attention' },
+    service: { weekly: 'Weekly', biweekly: 'Biweekly', monthly: 'Monthly', standard: 'One-time standard', deep: 'One-time deep clean', move: 'Move-in/move-out' },
+    facility: { office: 'Office', medical: 'Medical/dental', retail: 'Retail', shop: 'Shop/industrial', church: 'Church/school' }
+  };
+
+  function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
+  function t(key, val) {
+    var s = STR[lang()][key];
+    return val !== undefined ? s.replace('{p}', val).replace('{m}', val) : s;
+  }
+  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function num(id, fallback) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) || v < 0 ? fallback : v;
+  }
+
+  var state = {
+    tab: 'home',
+    home: { condition: 'typical', service: 'biweekly' },
+    biz: { type: 'office', visits: 3 }
+  };
+  var lastQuote = { home: null, biz: null };
+
+  function readHome() {
+    return {
+      sqft: num('h-sqft', 2200), bedrooms: num('h-bed', 3),
+      fullBaths: num('h-fullbath', 2), halfBaths: num('h-halfbath', 0),
+      pets: document.getElementById('h-pets').checked,
+      kids: document.getElementById('h-kids').checked,
+      condition: state.home.condition
+    };
+  }
+  function readBiz() {
+    return {
+      type: state.biz.type, sqft: num('b-sqft', 4000),
+      restrooms: num('b-restrooms', 2), visits: state.biz.visits,
+      breakroom: document.getElementById('b-breakroom').checked,
+      highTraffic: document.getElementById('b-traffic').checked
+    };
+  }
+
+  function renderHome() {
+    var inp = readHome();
+    var key = state.home.service;
+    var svc = HOME_SERVICES[key];
+    var price = homePrice(key, inp);
+    var first = homePrice('first', inp);
+    var deep = homePrice('deep', inp);
+    var monthly = svc.recurring ? round5(price * svc.monthlyFactor) : null;
+    lastQuote.home = { inp: inp, service: key, price: price, first: first, deep: deep, monthly: monthly };
+
+    document.getElementById('h-price').textContent = money(price);
+    document.getElementById('h-unit').textContent = svc.recurring ? t('perVisit') : t('oneTime');
+    var fl = document.getElementById('h-first-line');
+    var ml = document.getElementById('h-month-line');
+    var perks = document.getElementById('h-perks');
+    if (svc.recurring) {
+      fl.style.display = ''; ml.style.display = ''; perks.style.display = '';
+      fl.textContent = t('firstClean') + ': ' + money(first);
+      ml.textContent = t('aboutMonth', money(monthly));
+    } else {
+      fl.style.display = 'none'; ml.style.display = 'none'; perks.style.display = 'none';
+    }
+    document.getElementById('h-compare').innerHTML =
+      t('cmpDeep', '<strong>' + money(deep) + '</strong>') + ' · ' + t('cmpFirst', '<strong>' + money(first) + '</strong>');
+    syncCalcFields();
+  }
+
+  function renderBiz() {
+    var inp = readBiz();
+    var q = bizQuote(inp);
+    lastQuote.biz = { inp: inp, visit: q.visit, monthly: q.monthly, initial: q.initial };
+    document.getElementById('b-price').textContent = money(q.visit);
+    document.getElementById('b-unit').textContent = t('perVisit');
+    document.getElementById('b-month-line').textContent = t('aboutMonth', money(q.monthly));
+    document.getElementById('b-initial-line').textContent = t('initial', money(q.initial));
+    syncCalcFields();
+  }
+
+  function hidden(name, label, value) {
+    return '<input type="hidden" name="' + name + '" data-label="' + label + '" value="' + String(value).replace(/"/g, '&quot;') + '">';
+  }
+  function syncCalcFields() {
+    var host = document.getElementById('calc-fields');
+    if (!host) return;
+    var out = '';
+    if (state.tab === 'home' && lastQuote.home) {
+      var q = lastQuote.home, i = q.inp;
+      out += hidden('q_sqft', 'Square feet', i.sqft);
+      out += hidden('q_bedrooms', 'Bedrooms', i.bedrooms);
+      out += hidden('q_full_baths', 'Full baths', i.fullBaths);
+      out += hidden('q_half_baths', 'Half baths', i.halfBaths);
+      out += hidden('q_pets', 'Pets at home', i.pets ? 'Yes' : 'No');
+      out += hidden('q_kids', 'Kids at home', i.kids ? 'Yes' : 'No');
+      out += hidden('q_condition', 'Current condition', LABELS.condition[i.condition]);
+      out += hidden('q_service', 'Service', LABELS.service[q.service]);
+      out += hidden('q_quoted_price', 'Quoted price', money(q.price));
+      out += hidden('q_first_clean', 'First Clean price', money(q.first));
+      if (q.monthly !== null) out += hidden('q_monthly', 'Estimated monthly', money(q.monthly));
+    } else if (state.tab === 'business' && lastQuote.biz) {
+      var b = lastQuote.biz, j = b.inp;
+      out += hidden('q_facility_type', 'Facility type', LABELS.facility[j.type]);
+      out += hidden('q_sqft', 'Square feet', j.sqft);
+      out += hidden('q_restrooms', 'Restrooms', j.restrooms);
+      out += hidden('q_visits_per_week', 'Visits per week', j.visits);
+      out += hidden('q_breakroom', 'Breakroom/kitchen', j.breakroom ? 'Yes' : 'No');
+      out += hidden('q_high_traffic', 'High traffic', j.highTraffic ? 'Yes' : 'No');
+      out += hidden('q_visit_price', 'Quoted visit price', money(b.visit));
+      out += hidden('q_monthly', 'Estimated monthly', money(b.monthly));
+      out += hidden('q_initial_clean', 'Initial deep clean', money(b.initial));
+    }
+    host.innerHTML = out;
+  }
+
+  function renderAll() { renderHome(); renderBiz(); }
+
+  /* ── Pill groups ── */
+  function pillGroup(id, onPick) {
+    var host = document.getElementById(id);
+    host.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pill');
+      if (!btn) return;
+      host.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      onPick(btn.getAttribute('data-value'));
+    });
+  }
+  pillGroup('h-condition', function (v) { state.home.condition = v; renderHome(); });
+  pillGroup('h-service', function (v) { state.home.service = v; renderHome(); });
+  pillGroup('b-type', function (v) { state.biz.type = v; renderBiz(); });
+  pillGroup('b-visits', function (v) { state.biz.visits = parseInt(v, 10); renderBiz(); });
+
+  /* ── Live inputs ── */
+  ['h-sqft', 'h-bed', 'h-fullbath', 'h-halfbath'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', renderHome);
+  });
+  ['b-sqft', 'b-restrooms'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', renderBiz);
+  });
+  [['h-pets', renderHome], ['h-kids', renderHome], ['b-breakroom', renderBiz], ['b-traffic', renderBiz]].forEach(function (pair) {
+    var el = document.getElementById(pair[0]);
+    el.addEventListener('change', function () {
+      el.closest('.check').classList.toggle('on', el.checked);
+      pair[1]();
+    });
+  });
+
+  /* ── Tabs ── */
+  var form = document.getElementById('lp-form');
+  function setTab(tab) {
+    state.tab = tab;
+    document.getElementById('tab-home').classList.toggle('active', tab === 'home');
+    document.getElementById('tab-business').classList.toggle('active', tab === 'business');
+    document.getElementById('tab-home').setAttribute('aria-selected', tab === 'home' ? 'true' : 'false');
+    document.getElementById('tab-business').setAttribute('aria-selected', tab === 'business' ? 'true' : 'false');
+    document.getElementById('panel-home').classList.toggle('hidden-panel', tab !== 'home');
+    document.getElementById('panel-business').classList.toggle('hidden-panel', tab !== 'business');
+    form.setAttribute('data-service', tab === 'home' ? 'estimate_home' : 'estimate_business');
+    syncCalcFields();
+  }
+  document.getElementById('tab-home').addEventListener('click', function () { setTab('home'); });
+  document.getElementById('tab-business').addEventListener('click', function () { setTab('business'); });
+
+  /* ── Book buttons reveal the form ── */
+  function openForm() {
+    var wrap = document.getElementById('book-form-wrap');
+    wrap.classList.add('open');
+    syncCalcFields();
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var nameInput = form.querySelector('input[name="name"]');
+    if (nameInput) setTimeout(function () { nameInput.focus({ preventScroll: true }); }, 450);
+  }
+  document.getElementById('h-book').addEventListener('click', openForm);
+  document.getElementById('b-book').addEventListener('click', openForm);
+
+  /* Guarantee the hidden q_* fields reflect the exact quote at submit time
+     (capture phase runs before landing.js's document-level handler). */
+  form.addEventListener('submit', syncCalcFields, true);
+
+  /* Re-render dynamic price labels whenever the language toggles. */
+  if (typeof window.setLang === 'function') {
+    var siteSetLang = window.setLang;
+    window.setLang = function (l) { siteSetLang(l); renderAll(); };
+  }
+
+  document.addEventListener('DOMContentLoaded', renderAll);
+  renderAll();
+})();
+</script>
+</body>
+</html>
